@@ -21,4 +21,10 @@ class MainPageLocators:
 class FeedPageLocators:
     TOTAL_COUNT = (By.XPATH, "//p[contains(text(),'Выполнено за все время')]/following-sibling::p[contains(@class, 'digits')]")
     TODAY_COUNT = (By.XPATH, "//p[contains(text(),'Выполнено за сегодня')]/following-sibling::p[contains(@class, 'digits')]")
-    IN_PROGRESS_LIST = (By.XPATH, "//*[contains(@class, 'text_type_digits-default')]")
+    ORDER_IN_WORK_TEMPLATE = "//p[contains(@class, 'text_type_digits-default')][contains(text(), '{}')]"
+
+class LoginPageLocators:
+    LOGIN_BUTTON_MAIN = (By.XPATH, "//button[text()='Войти в аккаунт']")
+    EMAIL_FIELD = (By.XPATH, "//input[@name='name']")
+    PASSWORD_FIELD = (By.XPATH, "//input[@name='Пароль']")
+    LOGIN_BUTTON_SUBMIT = (By.XPATH, "//button[text()='Войти']")

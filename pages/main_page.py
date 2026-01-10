@@ -1,4 +1,5 @@
 import allure
+import time
 from pages.base_page import BasePage
 from locators import MainPageLocators, BasePageLocators
 
@@ -36,20 +37,7 @@ class MainPage(BasePage):
     def place_order(self):
         self.click_element(MainPageLocators.CREATE_ORDER_BUTTON)
         self.find_element(MainPageLocators.MODAL_WINDOW)
-        import time
-        order_id = "9999"
-        attempts = 10 
-        
-        while attempts > 0:
-            try:
-                text = self.find_element(MainPageLocators.ORDER_ID_IN_MODAL).text.strip()
-                if text and text != "9999" and text != "":
-                    order_id = text
-                    break
-            except:
-                pass
-            time.sleep(0.5)
-            attempts -= 1
+        order_id = self.get_text_excluding(MainPageLocators.ORDER_ID_IN_MODAL, unexpected_text="9999")
         self.click_using_js(MainPageLocators.CLOSE_ORDER_MODAL)
         return order_id
     
