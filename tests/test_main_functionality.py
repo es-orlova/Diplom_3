@@ -1,5 +1,6 @@
 import allure
 from pages.main_page import MainPage
+from pages.feed_page import FeedPage
 
 @allure.feature("Основной функционал")
 class TestMainFunctionality:
@@ -7,17 +8,18 @@ class TestMainFunctionality:
     @allure.title("Переход в Конструктор")
     def test_switch_to_constructor(self, driver):
         main_page = MainPage(driver)
-        main_page.click_order_feed() 
+        main_page.click_order_feed()
         main_page.click_constructor()
-        h1_text = main_page.get_text(("xpath", "//h1[text()='Соберите бургер']"))
-        assert h1_text == "Соберите бургер"
+        actual_text = main_page.get_constructor_header_text()
+        assert actual_text == "Соберите бургер"
 
     @allure.title("Переход в Ленту заказов")
     def test_switch_to_feed(self, driver):
         main_page = MainPage(driver)
+        feed_page = FeedPage(driver)
         main_page.click_order_feed()
-        h1_text = main_page.get_text(("xpath", "//h1[text()='Лента заказов']"))
-        assert h1_text == "Лента заказов"
+        actual_text = feed_page.get_feed_header_text()
+        assert actual_text == "Лента заказов"
 
     @allure.title("Открытие модального окна ингредиента")
     def test_open_ingredient_modal(self, driver):

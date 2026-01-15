@@ -61,3 +61,10 @@ class BasePage:
             except:
                 return False
         return WebDriverWait(self.driver, time).until(_check_text)
+
+    @allure.step("Ввести текст '{text}' в поле {locator}")
+    def set_text(self, locator, text, time=10):
+        element = WebDriverWait(self.driver, time).until(EC.visibility_of_element_located(locator))
+        element.click()
+        element.clear()
+        element.send_keys(text) 

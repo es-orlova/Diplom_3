@@ -17,11 +17,13 @@ class MainPageLocators:
     
     ORDER_ID_IN_MODAL = (By.XPATH, "//h2[contains(@class, 'Modal_modal__title')]")
     CLOSE_ORDER_MODAL = (By.XPATH, "//button[contains(@class, 'Modal_modal__close')]")
+    CONSTRUCTOR_HEADER = (By.XPATH, "//h1[text()='Соберите бургер']")
 
 class FeedPageLocators:
     TOTAL_COUNT = (By.XPATH, "//p[contains(text(),'Выполнено за все время')]/following-sibling::p[contains(@class, 'digits')]")
     TODAY_COUNT = (By.XPATH, "//p[contains(text(),'Выполнено за сегодня')]/following-sibling::p[contains(@class, 'digits')]")
     ORDER_IN_WORK_TEMPLATE = "//p[contains(@class, 'text_type_digits-default')][contains(text(), '{}')]"
+    FEED_HEADER = (By.XPATH, "//h1[text()='Лента заказов']")
 
 class LoginPageLocators:
     LOGIN_BUTTON_MAIN = (By.XPATH, "//button[text()='Войти в аккаунт']")

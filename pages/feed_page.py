@@ -20,7 +20,7 @@ class FeedPage(BasePage):
                 text = self.get_text(FeedPageLocators.TOTAL_COUNT)
                 current = int(text)
                 return current if current > prev_count else False
-            except:
+            except ValueError:
                 return False
         return WebDriverWait(self.driver, 5).until(_has_increased)
 
@@ -31,9 +31,8 @@ class FeedPage(BasePage):
                 text = self.get_text(FeedPageLocators.TODAY_COUNT)
                 current = int(text)
                 return current if current > prev_count else False
-            except:
+            except ValueError:
                 return False
-    
         return WebDriverWait(self.driver, 5).until(_has_increased)
         
     @allure.step("Проверить наличие номера заказа {order_id} в разделе 'В работе'")
@@ -41,3 +40,7 @@ class FeedPage(BasePage):
         target_xpath = FeedPageLocators.ORDER_IN_WORK_TEMPLATE.format(order_id)
         from selenium.webdriver.common.by import By
         return self.is_element_visible((By.XPATH, target_xpath), time=10)
+    
+    @allure.step("Получить текст заголовка Ленты заказов")
+    def get_feed_header_text(self):
+        return self.get_text(FeedPageLocators.FEED_HEADER)

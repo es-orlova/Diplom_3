@@ -1,5 +1,4 @@
 import allure
-import time
 from pages.base_page import BasePage
 from locators import MainPageLocators, BasePageLocators
 
@@ -44,3 +43,7 @@ class MainPage(BasePage):
     @allure.step("Ждать исчезновения модального окна")
     def wait_for_modal_to_disappear(self):
         self.wait_for_invisibility(MainPageLocators.MODAL_WINDOW)
+
+    @allure.step("Получить текст заголовка Конструктора")
+    def get_constructor_header_text(self):
+        return self.get_text(MainPageLocators.CONSTRUCTOR_HEADER)
